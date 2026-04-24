@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yash Photography Jaipur | Capturing Your Precious Moments</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,500;1,700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+font-family: 'Inter', sans-serif;
+background: #050505;
+color: #e5e5e5;
+overflow-x: hidden;
+}
+.font-serif { font-family: 'Playfair Display', serif; }
+
+/* Animations */
+@keyframes slideInUp {
+from { transform: translateY(30px); opacity: 0; }
+to { transform: translateY(0); opacity: 1; }
+}
+@keyframes float {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-8px); }
+}
+@keyframes pulse-slow {
+0%, 100% { opacity: 0.08; transform: scale(1); }
+50% { opacity: 0.15; transform: scale(1.1); }
+}
+@keyframes shimmer {
+0% { transform: translateX(-100%); }
+100% { transform: translateX(100%); }
+}
+@keyframes rotate-slow {
+from { transform: rotate(0deg); }
+to { transform: rotate(360deg); }
+}
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+@keyframes scaleIn {
+from { transform: scale(0.9); opacity: 0; }
+to { transform: scale(1); opacity: 1; }
+}
+@keyframes widthGrow {
+from { width: 0; }
+to { width: 100%; }
+}
+
+.animate-slide-in { animation: slideInUp 0.6s ease-out forwards; opacity: 0; }
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-pulse-slow { animation: pulse-slow 6s ease-in-out infinite; }
+.animate-shimmer { animation: shimmer 4s infinite linear; }
+.animate-rotate { animation: rotate-slow 20s linear infinite; }
+.animate-fade-in { animation: fadeIn 0.8s ease-out forwards; opacity: 0; }
+.animate-scale-in { animation: scaleIn 0.6s ease-out forwards; opacity: 0; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+.delay-1000 { animation-delay: 1s; }
+
+/* Glass Effect */
+.glass {
+background: rgba(5, 5, 5, 0.7);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+border: 1px solid rgba(255,255,255,0.08);
+}
+.glass-light {
+background: rgba(255,255,255,0.03);
+backdrop-filter: blur(8px);
+border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Grid Background */
+.grid-bg {
+background-image: linear-gradient(to right, #80808005 1px, transparent 1px),
+linear-gradient(to bottom, #80808005 1px, transparent 1px);
+background-size: 24px 24px;
+}
+
+/* Gradient Text */
+.gradient-text {
+background: linear-gradient(to bottom, #fff, rgba(255,255,255,0.9), rgba(255,255,255,0.5));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+.gradient-text-gold {
+background: linear-gradient(135deg, #f59e0b, #fbbf24, #f59e0b);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+/* Card Hover */
+.service-card {
+transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.service-card:hover {
+border-color: rgba(245, 158, 11, 0.3);
+box-shadow: 0 0 30px rgba(245, 158, 11, 0.08);
+transform: translateY(-4px);
+}
+
+/* Gallery Hover */
+.gallery-item {
+overflow: hidden;
+position: relative;
+}
+.gallery-item img {
+transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), filter 0.5s ease;
+}
+.gallery-item:hover img {
+transform: scale(1.08);
+filter: brightness(0.7);
+}
+.gallery-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(to top, rgba(0,0,0,0.8), transparent 60%);
+opacity: 0;
+transition: opacity 0.4s ease;
+display: flex;
+align-items: flex-end;
+padding: 20px;
+}
+.gallery-item:hover .gallery-overlay {
+opacity: 1;
+}
+
+/* Button Glow */
+.btn-glow {
+position: relative;
+overflow: hidden;
+}
+.btn-glow::before {
+content: '';
+position: absolute;
+inset: -2px;
+background: linear-gradient(135deg, #f59e0b, #f97316, #f59e0b);
+border-radius: 9999px;
+opacity: 0;
+z-index: -1;
+transition: opacity 0.3s;
+filter: blur(12px);
+}
+.btn-glow:hover::before {
+opacity: 0.6;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #555; }
+
+/* Nav Active */
+.nav-link {
+position: relative;
+transition: color 0.3s;
+}
+.nav-link::after {
+content: '';
+position: absolute;
+bottom: -4px;
+left: 0;
+width: 0;
+height: 1px;
+background: #f59e0b;
+transition: width 0.3s;
+}
+.nav-link:hover::after {
+width: 100%;
+}
+
+/* Toast */
+.toast {
+position: fixed;
+bottom: 30px;
+left: 50%;
+transform: translateX(-50%) translateY(100px);
+background: rgba(245, 158, 11, 0.95);
+color: #000;
+padding: 12px 28px;
+border-radius: 12px;
+font-weight: 600;
+font-size: 14px;
+z-index: 9999;
+transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+backdrop-filter: blur(8px);
+}
+.toast.show {
+transform: translateX(-50%) translateY(0);
+}
+
+/* Mobile Menu */
+.mobile-menu {
+transform: translateX(100%);
+transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mobile-menu.open {
+transform: translateX(0);
+}
+
+/* Stats counter */
+.stat-number {
+font-variant-numeric: tabular-nums;
+}
+
+/* Aperture decoration */
+.aperture-ring {
+border: 1px solid rgba(245, 158, 11, 0.15);
+border-radius: 50%;
+position: absolute;
+}
+</style>
+</head>
+<body class="grid-bg">
+
+<!-- Background Glow Orbs -->
+<div class="fixed inset-0 pointer-events-none z-0">
+<div class="absolute top-[-200px] left-[-200px] w-[600px] h-[600px] bg-amber-500/[0.06] rounded-full blur-[120px] animate-pulse-slow"></div>
+<div class="absolute bottom-[-300px] right-[-200px] w-[800px] h-[800px] bg-orange-500/[0.05] rounded-full blur-[120px] animate-pulse-slow" style="animation-delay: 3s;"></div>
+<div class="absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] w-[500px] h-[500px] bg-yellow-500/[0.03] rounded-full blur-[100px] animate-pulse-slow" style="animation-delay: 1.5s;"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="sticky top-0 z-50 glass" id="navbar">
+<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+<!-- Logo -->
+<a href="#home" class="flex items-center gap-3 group">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:shadow-amber-500/40 transition-shadow">
+<i data-lucide="aperture" class="w-5 h-5 text-white"></i>
+</div>
+<div>
+<span class="text-lg font-bold text-white tracking-tight">Yash</span>
+<span class="text-lg font-light text-amber-400 tracking-tight"> Photography</span>
+<p class="text-[9px] uppercase tracking-[0.25em] text-neutral-500 -mt-1">Jaipur</p>
+</div>
+</a>
+
+<!-- Desktop Nav -->
+<div class="hidden md:flex items-center gap-8">
+<a href="#home" class="nav-link text-sm text-neutral-400 hover:text-white">Home</a>
+<a href="#about" class="nav-link text-sm text-neutral-400 hover:text-white">About</a>
+<a href="#services" class="nav-link text-sm text-neutral-400 hover:text-white">Services</a>
+<a href="#gallery" class="nav-link text-sm text-neutral-400 hover:text-white">Gallery</a>
+<a href="#contact" class="nav-link text-sm text-neutral-400 hover:text-white">Contact</a>
+</div>
+
+<!-- CTA + Mobile Toggle -->
+<div class="flex items-center gap-4">
+<a href="tel:9887555595" class="hidden md:flex items-center gap-2 btn-glow bg-gradient-to-r from-amber-500 to-orange-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:scale-105 transition-transform shadow-lg shadow-amber-500/20">
+<i data-lucide="phone" class="w-3.5 h-3.5"></i>
+Book Now
+</a>
+<button id="menuToggle" class="md:hidden text-neutral-400 hover:text-white transition-colors">
+<i data-lucide="menu" class="w-6 h-6"></i>
+</button>
+</div>
+</div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu fixed inset-0 z-[60] bg-[#050505]/95 backdrop-blur-xl md:hidden" id="mobileMenu">
+<div class="flex justify-end p-6">
+<button id="menuClose" class="text-neutral-400 hover:text-white">
+<i data-lucide="x" class="w-7 h-7"></i>
+</button>
+</div>
+<div class="flex flex-col items-center gap-8 mt-20">
+<a href="#home" class="text-2xl font-light text-neutral-300 hover:text-amber-400 transition-colors mobile-link">Home</a>
+<a href="#about" class="text-2xl font-light text-neutral-300 hover:text-amber-400 transition-colors mobile-link">About</a>
+<a href="#services" class="text-2xl font-light text-neutral-300 hover:text-amber-400 transition-colors mobile-link">Services</a>
+<a href="#gallery" class="text-2xl font-light text-neutral-300 hover:text-amber-400 transition-colors mobile-link">Gallery</a>
+<a href="#contact" class="text-2xl font-light text-neutral-300 hover:text-amber-400 transition-colors mobile-link">Contact</a>
+<a href="tel:9887555595" class="mt-4 bg-gradient-to-r from-amber-500 to-orange-600 text-white px-8 py-3 rounded-full text-lg font-semibold">
+ߓ Call Now
+</a>
+</div>
+</div>
+
+<!-- ==================== HERO SECTION ==================== -->
+<section id="home" class="relative pt-12 md:pt-20 pb-24 md:pb-32 px-6">
+<!-- Decorative Aperture Rings -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
+<div class="aperture-ring w-[300px] h-[300px] md:w-[500px] md:h-[500px] animate-rotate opacity-30"></div>
+<div class="aperture-ring w-[200px] h-[200px] md:w-[350px] md:h-[350px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-rotate opacity-20" style="animation-direction: reverse; animation-duration: 15s;"></div>
+</div>
+
+<div class="max-w-5xl mx-auto text-center relative z-10">
+<!-- Badge -->
+<div class="animate-slide-in inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 mb-8">
+<span class="w-2 h-2 bg-amber-500 rounded-full animate-pulse"></span>
+<span class="text-xs font-medium text-amber-400 tracking-wider uppercase">Jaipur's Trusted Photography Studio</span>
+</div>
+
+<!-- Main Heading -->
+<h1 class="animate-slide-in delay-200 text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.05] tracking-tight mb-6">
+<span class="gradient-text">We Capture</span><br>
+<span class="font-serif italic gradient-text-gold">Your Story</span>
+<span class="gradient-text">,</span><br>
+<span class="gradient-text">Not Just</span>
+<span class="font-serif italic gradient-text-gold"> Photos</span>
+</h1>
+
+<!-- Subtitle -->
+<p class="animate-slide-in delay-400 text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+Wedding, Pre-wedding, Portrait & Event Photography — every moment framed with love, passion & creativity in the Pink City.
+</p>
+
+<!-- CTA Buttons -->
+<div class="animate-slide-in delay-600 flex flex-col sm:flex-row items-center justify-center gap-4">
+<a href="tel:9887555595" class="btn-glow bg-gradient-to-r from-amber-500 to-orange-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:scale-105 transition-all shadow-xl shadow-amber-500/25 flex items-center gap-2">
+<i data-lucide="phone-call" class="w-5 h-5"></i>
+9887555595
+</a>
+<a href="#gallery" class="group flex items-center gap-2 px-8 py-4 rounded-full border border-white/10 text-neutral-300 hover:text-white hover:border-white/20 transition-all hover:bg-white/[0.03]">
+View Gallery
+<i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-1 transition-transform"></i>
+</a>
+</div>
+
+<!-- Trust Badges -->
+<div class="animate-slide-in delay-800 mt-14 flex flex-wrap items-center justify-center gap-6 md:gap-10 text-neutral-500 text-sm">
+<div class="flex items-center gap-2">
+<i data-lucide="award" class="w-4 h-4 text-amber-500/60"></i>
+<span>10+ Years Experience</span>
+</div>
+<div class="flex items-center gap-2">
+<i data-lucide="heart" class="w-4 h-4 text-amber-500/60"></i>
+<span>2000+ Happy Clients</span>
+</div>
+<div class="flex items-center gap-2">
+<i data-lucide="map-pin" class="w-4 h-4 text-amber-500/60"></i>
+<span>Jaipur Based</span>
+</div>
+</div>
+</div>
+
+<!-- Hero Image -->
+<div class="animate-scale-in delay-1000 max-w-5xl mx-auto mt-16 relative">
+<div class="absolute -inset-1 bg-gradient-to-r from-amber-500/20 via-orange-500/10 to-amber-500/20 rounded-[32px] blur-sm"></div>
+<div class="relative rounded-[28px] overflow-hidden border border-white/10">
+<img src="https://picsum.photos/seed/yashphoto-hero-jaipur/1200/500.jpg" alt="Yash Photography Jaipur" class="w-full h-[250px] md:h-[450px] object-cover">
+<div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+<div>
+<p class="text-xs uppercase tracking-widest text-amber-400 mb-1">Featured</p>
+<p class="text-white text-lg font-medium">Royal Jaipur Wedding</p>
+</div>
+<div class="glass px-3 py-1.5 rounded-full text-xs text-neutral-300">
+ߓ Latest Work
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==================== STATS SECTION ==================== -->
+<section class="py-16 px-6 border-y border-white/5">
+<div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="text-center scroll-animate">
+<p class="text-3xl md:text-4xl font-bold text-white stat-number" data-target="10">0</p>
+<p class="text-xs uppercase tracking-widest text-neutral-500 mt-2">Years Experience</p>
+</div>
+<div class="text-center scroll-animate">
+<p class="text-3xl md:text-4xl font-bold text-white stat-number" data-target="2000">0</p>
+<p class="text-xs uppercase tracking-widest text-neutral-500 mt-2">Happy Clients</p>
+</div>
+<div class="text-center scroll-animate">
+<p class="text-3xl md:text-4xl font-bold text-white stat-number" data-target="500">0</p>
+<p class="text-xs uppercase tracking-widest text-neutral-500 mt-2">Weddings Shot</p>
+</div>
+<div class="text-center scroll-animate">
+<p class="text-3xl md:text-4xl font-bold text-white stat-number" data-target="50000">0</p>
+<p class="text-xs uppercase tracking-widest text-neutral-500 mt-2">Photos Delivered</p>
+</div>
+</div>
+</section>
+
+<!-- ==================== ABOUT SECTION ==================== -->
+<section id="about" class="py-24 md:py-32 px-6">
+<div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-12 md:gap-16 items-center">
+<!-- Image Side -->
+<div class="md:col-span-5 scroll-animate">
+<div class="relative">
+<div class="absolute -top-4 -left-4 w-24 h-24 border border-amber-500/20 rounded-2xl"></div>
+<div class="absolute -bottom-4 -right-4 w-32 h-32 border border-amber-500/10 rounded-2xl"></div>
+<div class="rounded-[24px] overflow-hidden border border-white/10">
+<img src="https://picsum.photos/seed/yash-photographer-portrait/500/600.jpg" alt="Yash Photography" class="w-full h-[400px] md:h-[500px] object-cover">
+</div>
+<!-- Floating Badge -->
+<div class="absolute -bottom-6 -right-6 md:right-6 glass rounded-2xl p-4 animate-float">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center">
+<i data-lucide="camera" class="w-5 h-5 text-white"></i>
+</div>
+<div>
+<p class="text-white font-semibold text-sm">Since 2014</p>
+<p class="text-neutral-500 text-xs">Professional Photography</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Content Side -->
+<div class="md:col-span-7 scroll-animate">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 mb-6">
+<span class="text-[10px] font-semibold text-amber-400 tracking-widest uppercase">About Us</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] mb-6">
+<span class="gradient-text">Every Frame Tells</span><br>
+<span class="font-serif italic gradient-text-gold">a Jaipur Story</span>
+</h2>
+<p class="text-neutral-400 text-lg leading-relaxed mb-6">
+Yash Photography Jaipur is more than just a photography studio — we are storytellers. Founded with a passion for capturing life's most beautiful moments, we bring a blend of traditional Rajasthani warmth and modern cinematic style to every shoot.
+</p>
+<p class="text-neutral-500 leading-relaxed mb-8">
+From grand royal weddings at Jaipur's heritage venues to intimate pre-wedding shoots at Nahargarh Fort, we understand the soul of this city and reflect it in every photograph. Our team ensures that every smile, every tear, every dance move is preserved forever.
+</p>
+
+<!-- Features -->
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+<i data-lucide="check" class="w-4 h-4 text-amber-400"></i>
+</div>
+<span class="text-sm text-neutral-300">Cinematic Style</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+<i data-lucide="check" class="w-4 h-4 text-amber-400"></i>
+</div>
+<span class="text-sm text-neutral-300">4K Video Editing</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+<i data-lucide="check" class="w-4 h-4 text-amber-400"></i>
+</div>
+<span class="text-sm text-neutral-300">Drone Coverage</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center flex-shrink-0">
+<i data-lucide="check" class="w-4 h-4 text-amber-400"></i>
+</div>
+<span class="text-sm text-neutral-300">Same-Day Preview</span>
+</div>
+</div>
+
+<a href="#contact" class="inline-flex items-center gap-2 text-amber-400 font-medium hover:text-amber-300 transition-colors group">
+Get in Touch
+<i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+</a>
+</div>
+</div>
+</section>
+
+<!-- ==================== SERVICES SECTION ==================== -->
+<section id="services" class="py-24 md:py-32 px-6 relative">
+<div class="max-w-7xl mx-auto">
+<!-- Section Header -->
+<div class="text-center max-w-2xl mx-auto mb-16 scroll-animate">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 mb-6">
+<span class="text-[10px] font-semibold text-amber-400 tracking-widest uppercase">Our Services</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+<span class="gradient-text">What We</span>
+<span class="font-serif italic gradient-text-gold"> Offer</span>
+</h2>
+<p class="text-neutral-400 text-lg">From grand celebrations to intimate moments, we've got every occasion covered.</p>
+</div>
+
+<!-- Services Grid -->
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Service 1 -->
+<div class="service-card glass-light rounded-2xl p-8 scroll-animate group">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<i data-lucide="heart-handshake" class="w-6 h-6 text-amber-400"></i>
+</div>
+<h3 class="text-xl font-semibold text-white mb-3">Wedding Photography</h3>
+<p class="text-neutral-400 text-sm leading-relaxed mb-4">Complete wedding coverage — from Mehndi to Vidai. Traditional + Candid + Cinematic, all in one package.</p>
+<div class="flex items-center gap-2 text-amber-400 text-sm font-medium">
+<span>Most Popular</span>
+<i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+</div>
+</div>
+
+<!-- Service 2 -->
+<div class="service-card glass-light rounded-2xl p-8 scroll-animate group">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500/20 to-rose-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<i data-lucide="sparkles" class="w-6 h-6 text-pink-400"></i>
+</div>
+<h3 class="text-xl font-semibold text-white mb-3">Pre-Wedding Shoot</h3>
+<p class="text-neutral-400 text-sm leading-relaxed mb-4">Romantic pre-wedding shoots at Jaipur's stunning locations — Nahargarh, Jal Mahal, Amer Fort & more.</p>
+<div class="flex items-center gap-2 text-pink-400 text-sm font-medium">
+<span>Trending</span>
+<i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+</div>
+</div>
+
+<!-- Service 3 -->
+<div class="service-card glass-light rounded-2xl p-8 scroll-animate group">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500/20 to-cyan-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<i data-lucide="user" class="w-6 h-6 text-blue-400"></i>
+</div>
+<h3 class="text-xl font-semibold text-white mb-3">Portrait Photography</h3>
+<p class="text-neutral-400 text-sm leading-relaxed mb-4">Professional portraits for individuals, couples, families — studio or outdoor, your choice.</p>
+<div class="flex items-center gap-2 text-blue-400 text-sm font-medium">
+<span>Professional</span>
+<i data-lucide="award" class="w-3.5 h-3.5"></i>
+</div>
+</div>
+
+<!-- Service 4 -->
+<div class="service-card glass-light rounded-2xl p-8 scroll-animate group">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500/20 to-emerald-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<i data-lucide="party-popper" class="w-6 h-6 text-green-400"></i>
+</div>
+<h3 class="text-xl font-semibold text-white mb-3">Event Photography</h3>
+<p class="text-neutral-400 text-sm leading-relaxed mb-4">Birthday parties, corporate events, ring ceremonies, engagements — every event deserves great photos.</p>
+<div class="flex items-center gap-2 text-green-400 text-sm font-medium">
+<span>All Events</span>
+<i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+</div>
+</div>
+
+<!-- Service 5 -->
+<div class="service-card glass-light rounded-2xl p-8 scroll-animate group">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 to-violet-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<i data-lucide="video" class="w-6 h-6 text-purple-400"></i>
+</div>
+<h3 class="text-xl font-semibold text-white mb-3">Cinematic Videography</h3>
+<p class="text-neutral-400 text-sm leading-relaxed mb-4">4K cinematic wedding films, teaser videos, highlight reels — Hollywood-style storytelling.</p>
+<div class="flex items-center gap-2 text-purple-400 text-sm font-medium">
+<span>Premium</span>
+<i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>
+</div>
+</div>
+
+<!-- Service 6 -->
+<div class="service-card glass-light rounded-2xl p-8 scroll-animate group">
+<div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-500/20 to-amber-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<i data-lucide="baby" class="w-6 h-6 text-yellow-400"></i>
+</div>
+<h3 class="text-xl font-semibold text-white mb-3">Maternity & Baby</h3>
+<p class="text-neutral-400 text-sm leading-relaxed mb-4">Celebrate the journey of parenthood with beautiful maternity, newborn & baby shower photography.</p>
+<div class="flex items-center gap-2 text-yellow-400 text-sm font-medium">
+<span>Special</span>
+<i data-lucide="heart" class="w-3.5 h-3.5"></i>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==================== GALLERY SECTION ==================== -->
+<section id="gallery" class="py-24 md:py-32 px-6">
+<div class="max-w-7xl mx-auto">
+<!-- Section Header -->
+<div class="text-center max-w-2xl mx-auto mb-16 scroll-animate">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 mb-6">
+<span class="text-[10px] font-semibold text-amber-400 tracking-widest uppercase">Our Work</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+<span class="gradient-text">Captured</span>
+<span class="font-serif italic gradient-text-gold"> Moments</span>
+</h2>
+<p class="text-neutral-400 text-lg">A glimpse into the stories we've told through our lens.</p>
+</div>
+
+<!-- Gallery Filter -->
+<div class="flex flex-wrap justify-center gap-3 mb-10 scroll-animate">
+<button class="gallery-filter active px-5 py-2 rounded-full text-sm font-medium bg-amber-500/20 text-amber-400 border border-amber-500/30 transition-all" data-filter="all">All</button>
+<button class="gallery-filter px-5 py-2 rounded-full text-sm font-medium text-neutral-500 border border-white/5 hover:border-white/10 hover:text-neutral-300 transition-all" data-filter="wedding">Wedding</button>
+<button class="gallery-filter px-5 py-2 rounded-full text-sm font-medium text-neutral-500 border border-white/5 hover:border-white/10 hover:text-neutral-300 transition-all" data-filter="prewedding">Pre-Wedding</button>
+<button class="gallery-filter px-5 py-2 rounded-full text-sm font-medium text-neutral-500 border border-white/5 hover:border-white/10 hover:text-neutral-300 transition-all" data-filter="portrait">Portrait</button>
+<button class="gallery-filter px-5 py-2 rounded-full text-sm font-medium text-neutral-500 border border-white/5 hover:border-white/10 hover:text-neutral-300 transition-all" data-filter="event">Event</button>
+</div>
+
+<!-- Gallery Grid -->
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4" id="galleryGrid">
+<div class="gallery-item rounded-2xl h-[200px] md:h-[280px] cursor-pointer" data-category="wedding">
+<img src="https://picsum.photos/seed/yash-wedding1/400/350.jpg" alt="Wedding Photography" class="w-full h-full object-cover rounded-2xl">
+<div class="gallery-overlay rounded-2xl">
+<p class="text-white font-medium text-sm">Wedding Ceremony</p>
+</div>
+</div>
+<div class="gallery-item rounded-2xl h-[200px] md:h-[280px] cursor-pointer row-span-2" data-category="prewedding">
+<img src="https://picsum.photos/seed/yash-prewed1/400/700.jpg" alt="Pre-Wedding Shoot" class="w-full h-full object-cover rounded-2xl">
+<div class="gallery-overlay rounded-2xl">
+<p class="text-white font-medium text-sm">Pre-Wedding — Nahargarh</p>
+</div>
+</div>
+<div class="gallery-item rounded-2xl h-[200px] md:h-[280px] cursor-pointer" data-category="portrait">
+<img src="https://picsum.photos/seed/yash-portrait1/400/350.jpg" alt="Portrait" class="w-full h-full object-cover rounded-2xl">
+<div class="gallery-overlay rounded-2xl">
+<p class="text-white font-medium text-sm">Portrait Session</p>
+</div>
+</div>
+<div class="gallery-item rounded-2xl h-[200px] md:h-[280px] cursor-pointer" data-category="wedding">
+<img src="https://picsum.photos/seed/yash-wedding2/400/350.jpg" alt="Wedding" class="w-full h-full object-cover rounded-2xl">
+<div class="gallery-overlay rounded-2xl">
+<p class="text-white font-medium text-sm">Royal Wedding</p>
+</div>
+</div>
+<div class="gallery-item rounded-2xl h-[200px] md:h-[280px] cursor-pointer" data-category="event">
+<img src="https://picsum.photos/seed/yash-event1/400/350.jpg" alt="Event" class="w-full h-full object-cover rounded-2xl">
+<div class="gallery-overlay rounded-2xl">
+<p class="text-white font-medium text-sm">Engagement Ceremony</p>
+</div>
+</div>
+<div class="gallery-item rounded-2xl h-[200px] md:h-[280px] cursor-pointer" data-category="wedding">
+<img src="https://picsum.photos/seed/yash-wedding3/400/350.jpg" alt="Wedding" class="w-full h-full object-cover rounded-2xl">
+<div class="gallery-overlay rounded-2xl">
+<p class="text-white font-medium text-sm">Baraat Coverage</p>
+</div>
+</div>
+<div class="gallery-item rounded-2xl h-[200px] md:h-[280px] cursor-pointer" data-category="prewedding">
+<img src="https://picsum.photos/seed/yash-prewed2/400/350.jpg" alt="Pre-Wedding" class="w-full h-full object-cover rounded-2xl">
+<div class="gallery-overlay rounded-2xl">
+<p class="text-white font-medium text-sm">Pre-Wedding — Jal Mahal</p>
+</div>
+</div>
+<div class="gallery-item rounded-2xl h-[200px] md:h-[280px] cursor-pointer" data-category="portrait">
+<img src="https://picsum.photos/seed/yash-portrait2/400/350.jpg" alt="Portrait" class="w-full h-full object-cover rounded-2xl">
+<div class="gallery-overlay rounded-2xl">
+<p class="text-white font-medium text-sm">Family Portrait</p>
+</div>
+</div>
+<div class="gallery-item rounded-2xl h-[200px] md:h-[280px] cursor-pointer" data-category="event">
+<img src="https://picsum.photos/seed/yash-event2/400/350.jpg" alt="Event" class="w-full h-full object-cover rounded-2xl">
+<div class="gallery-overlay rounded-2xl">
+<p class="text-white font-medium text-sm">Birthday Celebration</p>
+</div>
+</div>
+<div class="gallery-item rounded-2xl h-[200px] md:h-[280px] cursor-pointer" data-category="wedding">
+<img src="https://picsum.photos/seed/yash-wedding4/400/350.jpg" alt="Wedding" class="w-full h-full object-cover rounded-2xl">
+<div class="gallery-overlay rounded-2xl">
+<p class="text-white font-medium text-sm">Haldi Ceremony</p>
+</div>
+</div>
+</div>
+
+<!-- View More -->
+<div class="text-center mt-10 scroll-animate">
+<a href="https://www.youtube.com/@yashphotographyjaipur5353" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/10 text-neutral-300 hover:text-white hover:border-white/20 transition-all hover:bg-white/[0.03] text-sm font-medium">
+<i data-lucide="play-circle" class="w-4 h-4 text-red-400"></i>
+Watch More on YouTube
+<i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+</a>
+</div>
+</div>
+</section>
+
+<!-- ==================== TESTIMONIALS SECTION ==================== -->
+<section class="py-24 md:py-32 px-6 relative">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-amber-500/[0.02] to-transparent pointer-events-none"></div>
+<div class="max-w-7xl mx-auto relative z-10">
+<div class="text-center max-w-2xl mx-auto mb-16 scroll-animate">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 mb-6">
+<span class="text-[10px] font-semibold text-amber-400 tracking-widest uppercase">Testimonials</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+<span class="gradient-text">What Our</span>
+<span class="font-serif italic gradient-text-gold"> Clients Say</span>
+</h2>
+</div>
+
+<div class="grid md:grid-cols-3 gap-6">
+<!-- Testimonial 1 -->
+<div class="glass-light rounded-2xl p-8 scroll-animate hover:border-amber-500/20 transition-colors">
+<div class="flex gap-1 mb-4">
+<i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+<i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+<i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+<i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+<i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+</div>
+<p class="text-neutral-300 text-sm leading-relaxed mb-6">"Yash Photography captured our wedding so beautifully! Every photo tells a story. The team was professional, punctual, and made us feel so comfortable. Best decision ever!"</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white font-bold text-sm">R</div>
+<div>
+<p class="text-white font-medium text-sm">Rohit & Priya</p>
+<p class="text-neutral-500 text-xs">Wedding — Jaipur</p>
+</div>
+</div>
+</div>
+
+<!-- Testimonial 2 -->
+<div class="glass-light rounded-2xl p-8 scroll-animate hover:border-amber-500/20 transition-colors">
+<div class="flex gap-1 mb-4">
+<i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+<i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+<i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+<i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+<i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+</div>
+<p class="text-neutral-300 text-sm leading-relaxed mb-6">"Our pre-wedding shoot at Nahargarh Fort was magical! Yash bhai has an amazing eye for detail. The photos and video turned out better than we ever imagined. Highly recommend!"</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-white font-bold text-sm">A</div>
+<div>
+<p class="text-white font-medium text-sm">Ankit & Sneha</p>
+<p class="text-neutral-500 text-xs">Pre-Wedding — Nahargarh</p>
+</div>
+</div>
+</div>
+
+<!-- Testimonial 3 -->
+<div class="glass-light rounded-2xl p-8 scroll-animate hover:border-amber-500/20 transition-colors">
+<div class="flex gap-1 mb-4">
+<i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+<i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+<i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+<i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+<i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+</div>
+<p class="text-neutral-300 text-sm leading-relaxed mb-6">"We booked Yash Photography for my daughter's birthday and the results were stunning! They captured every little emotion perfectly. The delivery was also very quick. Thank you team!"</p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-white font-bold text-sm">M</div>
+<div>
+<p class="text-white font-medium text-sm">Meera Sharma</p>
+<p class="text-neutral-500 text-xs">Birthday Party — Jaipur</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==================== CTA SECTION ==================== -->
+<section class="py-24 px-6">
+<div class="max-w-5xl mx-auto scroll-animate">
+<div class="relative rounded-[32px] overflow-hidden">
+<!-- BG -->
+<div class="absolute inset-0">
+<img src="https://picsum.photos/seed/yash-cta-jaipur-fort/1200/500.jpg" alt="" class="w-full h-full object-cover">
+<div class="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/90 to-[#050505]/70"></div>
+</div>
+<!-- Content -->
+<div class="relative z-10 p-10 md:p-16">
+<h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">
+<span class="gradient-text">Ready to Capture</span><br>
+<span class="font-serif italic gradient-text-gold">Your Special Day?</span>
+</h2>
+<p class="text-neutral-400 text-lg mb-8 max-w-lg">Don't let your precious moments fade away. Book Yash Photography today and get memories that last forever.</p>
+<div class="flex flex-col sm:flex-row gap-4">
+<a href="tel:9887555595" class="btn-glow bg-gradient-to-r from-amber-500 to-orange-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:scale-105 transition-all shadow-xl shadow-amber-500/25 flex items-center justify-center gap-2">
+<i data-lucide="phone" class="w-5 h-5"></i>
+Call: 9887555595
+</a>
+<a href="https://wa.me/919887555595" target="_blank" class="flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-green-500/30 text-green-400 hover:bg-green-500/10 transition-all text-lg font-medium">
+<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+WhatsApp
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==================== CONTACT SECTION ==================== -->
+<section id="contact" class="py-24 md:py-32 px-6">
+<div class="max-w-7xl mx-auto">
+<div class="text-center max-w-2xl mx-auto mb-16 scroll-animate">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 mb-6">
+<span class="text-[10px] font-semibold text-amber-400 tracking-widest uppercase">Contact Us</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+<span class="gradient-text">Let's</span>
+<span class="font-serif italic gradient-text-gold"> Connect</span>
+</h2>
+<p class="text-neutral-400 text-lg">Have a question or want to book? Reach out to us anytime!</p>
+</div>
+
+<div class="grid md:grid-cols-12 gap-8">
+<!-- Contact Info Cards -->
+<div class="md:col-span-5 space-y-4">
+<a href="tel:9887555595" class="service-card glass-light rounded-2xl p-6 flex items-center gap-4 block scroll-animate group">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-500/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+<i data-lucide="phone" class="w-5 h-5 text-amber-400"></i>
+</div>
+<div>
+<p class="text-neutral-500 text-xs uppercase tracking-wider mb-1">Phone</p>
+<p class="text-white font-semibold text-lg">9887555595</p>
+</div>
+</a>
+
+<a href="https://wa.me/919887555595" target="_blank" class="service-card glass-light rounded-2xl p-6 flex items-center gap-4 block scroll-animate group">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500/20 to-emerald-500/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+<svg class="w-5 h-5 text-green-400" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</div>
+<div>
+<p class="text-neutral-500 text-xs uppercase tracking-wider mb-1">WhatsApp</p>
+<p class="text-white font-semibold text-lg">Chat Now</p>
+</div>
+</a>
+
+<a href="https://www.youtube.com/@yashphotographyjaipur5353" target="_blank" class="service-card glass-light rounded-2xl p-6 flex items-center gap-4 block scroll-animate group">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500/20 to-red-500/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+<svg class="w-5 h-5 text-red-400" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+</div>
+<div>
+<p class="text-neutral-500 text-xs uppercase tracking-wider mb-1">YouTube</p>
+<p class="text-white font-semibold text-sm">Yash Photography Jaipur</p>
+</div>
+</a>
+
+<a href="https://www.instagram.com/yashphotographyvdn" target="_blank" class="service-card glass-light rounded-2xl p-6 flex items-center gap-4 block scroll-animate group">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500/20 to-purple-500/10 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+<svg class="w-5 h-5 text-pink-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+</div>
+<div>
+<p class="text-neutral-500 text-xs uppercase tracking-wider mb-1">Instagram</p>
+<p class="text-white font-semibold text-sm">@yashphotographyvdn</p>
+</div>
+</a>
+
+<!-- Location -->
+<div class="service-card glass-light rounded-2xl p-6 flex items-center gap-4 scroll-animate">
+<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/10 flex items-center justify-center flex-shrink-0">
+<i data-lucide="map-pin" class="w-5 h-5 text-blue-400"></i>
+</div>
+<div>
+<p class="text-neutral-500 text-xs uppercase tracking-wider mb-1">Location</p>
+<p class="text-white font-semibold text-sm">Jaipur, Rajasthan, India</p>
+</div>
+</div>
+</div>
+
+<!-- Contact Form -->
+<div class="md:col-span-7 scroll-animate">
+<div class="glass-light rounded-2xl p-8 md:p-10">
+<h3 class="text-2xl font-bold text-white mb-2">Send a Message</h3>
+<p class="text-neutral-500 text-sm mb-8">Fill the form and we'll get back to you within an hour.</p>
+<form id="contactForm" class="space-y-5">
+<div class="grid md:grid-cols-2 gap-5">
+<div>
+<label class="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-2 block">Your Name</label>
+<input type="text" required placeholder="e.g. Rahul Sharma" class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3.5 text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-amber-500/40 focus:ring-1 focus:ring-amber-500/20 transition-all">
+</div>
+<div>
+<label class="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-2 block">Phone Number</label>
+<input type="tel" required placeholder="e.g. 9876543210" class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3.5 text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-amber-500/40 focus:ring-1 focus:ring-amber-500/20 transition-all">
+</div>
+</div>
+<div>
+<label class="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-2 block">Event Type</label>
+<select required class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-amber-500/40 focus:ring-1 focus:ring-amber-500/20 transition-all appearance-none cursor-pointer">
+<option value="" class="bg-[#0a0a0a] text-neutral-500">Select event type</option>
+<option value="wedding" class="bg-[#0a0a0a]">Wedding Photography</option>
+<option value="prewedding" class="bg-[#0a0a0a]">Pre-Wedding Shoot</option>
+<option value="portrait" class="bg-[#0a0a0a]">Portrait Photography</option>
+<option value="event" class="bg-[#0a0a0a]">Event Photography</option>
+<option value="video" class="bg-[#0a0a0a]">Cinematic Videography</option>
+<option value="maternity" class="bg-[#0a0a0a]">Maternity & Baby</option>
+<option value="other" class="bg-[#0a0a0a]">Other</option>
+</select>
+</div>
+<div>
+<label class="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-2 block">Event Date</label>
+<input type="date" class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-amber-500/40 focus:ring-1 focus:ring-amber-500/20 transition-all">
+</div>
+<div>
+<label class="text-xs font-medium text-neutral-400 uppercase tracking-wider mb-2 block">Message</label>
+<textarea rows="4" placeholder="Tell us about your event..." class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3.5 text-white text-sm placeholder-neutral-600 focus:outline-none focus:border-amber-500/40 focus:ring-1 focus:ring-amber-500/20 transition-all resize-none"></textarea>
+</div>
+<button type="submit" class="btn-glow w-full bg-gradient-to-r from-amber-500 to-orange-600 text-white py-4 rounded-xl text-lg font-semibold hover:scale-[1.02] transition-all shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2">
+<i data-lucide="send" class="w-5 h-5"></i>
+Send Enquiry
+</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="border-t border-white/5 py-12 px-6">
+<div class="max-w-7xl mx-auto">
+<div class="grid md:grid-cols-3 gap-10 mb-12">
+<!-- Brand -->
+<div>
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/20">
+<i data-lucide="aperture" class="w-5 h-5 text-white"></i>
+</div>
+<div>
+<span class="text-lg font-bold text-white">Yash</span>
+<span class="text-lg font-light text-amber-400"> Photography</span>
+</div>
+</div>
+<p class="text-neutral-500 text-sm leading-relaxed">Capturing moments, creating memories. Jaipur's trusted photography studio since 2014.</p>
+</div>
+
+<!-- Quick Links -->
+<div>
+<h4 class="text-white font-semibold mb-4">Quick Links</h4>
+<div class="space-y-3">
+<a href="#home" class="block text-neutral-500 text-sm hover:text-amber-400 transition-colors">Home</a>
+<a href="#about" class="block text-neutral-500 text-sm hover:text-amber-400 transition-colors">About Us</a>
+<a href="#services" class="block text-neutral-500 text-sm hover:text-amber-400 transition-colors">Services</a>
+<a href="#gallery" class="block text-neutral-500 text-sm hover:text-amber-400 transition-colors">Gallery</a>
+<a href="#contact" class="block text-neutral-500 text-sm hover:text-amber-400 transition-colors">Contact</a>
+</div>
+</div>
+
+<!-- Social -->
+<div>
+<h4 class="text-white font-semibold mb-4">Follow Us</h4>
+<div class="flex gap-3">
+<a href="https://www.youtube.com/@yashphotographyjaipur5353" target="_blank" class="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center hover:bg-red-500/10 hover:border-red-500/20 transition-all group">
+<svg class="w-4 h-4 text-neutral-500 group-hover:text-red-400 transition-colors" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+</a>
+<a href="https://www.instagram.com/yashphotographyvdn" target="_blank" class="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center hover:bg-pink-500/10 hover:border-pink-500/20 transition-all group">
+<svg class="w-4 h-4 text-neutral-500 group-hover:text-pink-400 transition-colors" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+</a>
+<a href="https://wa.me/919887555595" target="_blank" class="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center hover:bg-green-500/10 hover:border-green-500/20 transition-all group">
+<svg class="w-4 h-4 text-neutral-500 group-hover:text-green-400 transition-colors" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<a href="tel:9887555595" class="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center hover:bg-amber-500/10 hover:border-amber-500/20 transition-all group">
+<i data-lucide="phone" class="w-4 h-4 text-neutral-500 group-hover:text-amber-400 transition-colors"></i>
+</a>
+</div>
+</div>
+</div>
+
+<!-- Bottom Bar -->
+<div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="text-neutral-600 text-xs">© 2025 Yash Photography Jaipur. All rights reserved.</p>
+<p class="text-neutral-700 text-xs">Made with ❤️ for Yash Photography</p>
+</div>
+</div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/919887555595?text=Hi%20Yash%20Photography!%20I%20want%20to%20book%20a%20shoot." target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-xl shadow-green-500/30 hover:scale-110 transition-transform animate-float" title="Chat on WhatsApp">
+<svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Toast -->
+<div class="toast" id="toast">✅ Message sent successfully!</div>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+// Initialize Lucide Icons
+lucide.createIcons();
+
+// ---- Mobile Menu ----
+const menuToggle = document.getElementById('menuToggle');
+const menuClose = document.getElementById('menuClose');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileLinks = document.querySelectorAll('.mobile-link');
+
+menuToggle.addEventListener('click', () => mobileMenu.classList.add('open'));
+menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+mobileLinks.forEach(link => link.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+// ---- Smooth Scroll ----
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+anchor.addEventListener('click', function(e) {
+e.preventDefault();
+const target = document.querySelector(this.getAttribute('href'));
+if (target) {
+target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+});
+});
+
+// ---- Scroll Animations (Intersection Observer) ----
+const scrollElements = document.querySelectorAll('.scroll-animate');
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.style.animation = 'slideInUp 0.6s ease-out forwards';
+observer.unobserve(entry.target);
+}
+});
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+scrollElements.forEach(el => {
+el.style.opacity = '0';
+observer.observe(el);
+});
+
+// ---- Counter Animation ----
+const statNumbers = document.querySelectorAll('.stat-number');
+const counterObserver = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+const el = entry.target;
+const target = parseInt(el.getAttribute('data-target'));
+const duration = 2000;
+const start = performance.now();
+
+function updateCounter(currentTime) {
+const elapsed = currentTime - start;
+const progress = Math.min(elapsed / duration, 1);
+const eased = 1 - Math.pow(1 - progress, 3);
+const current = Math.floor(eased * target);
+
+if (target >= 1000) {
+el.textContent = current.toLocaleString('en-IN') + '+';
+} else {
+el.textContent = current + '+';
+}
+
+if (progress < 1) {
+requestAnimationFrame(updateCounter);
+}
+}
+requestAnimationFrame(updateCounter);
+counterObserver.unobserve(el);
+}
+});
+}, { threshold: 0.5 });
+
+statNumbers.forEach(el => counterObserver.observe(el));
+
+// ---- Gallery Filter ----
+const filterButtons = document.querySelectorAll('.gallery-filter');
+const galleryItems = document.querySelectorAll('.gallery-item');
+
+filterButtons.forEach(btn => {
+btn.addEventListener('click', () => {
+// Update active button
+filterButtons.forEach(b => {
+b.classList.remove('bg-amber-500/20', 'text-amber-400', 'border-amber-500/30');
+b.classList.add('text-neutral-500', 'border-white/5');
+});
+btn.classList.add('bg-amber-500/20', 'text-amber-400', 'border-amber-500/30');
+btn.classList.remove('text-neutral-500', 'border-white/5');
+
+const filter = btn.getAttribute('data-filter');
+
+galleryItems.forEach(item => {
+if (filter === 'all' || item.getAttribute('data-category') === filter) {
+item.style.display = '';
+item.style.animation = 'scaleIn 0.4s ease-out forwards';
+} else {
+item.style.display = 'none';
+}
+});
+});
+});
+
+// ---- Contact Form ----
+const contactForm = document.getElementById('contactForm');
+const toast = document.getElementById('toast');
+
+contactForm.addEventListener('submit', function(e) {
+e.preventDefault();
+toast.classList.add('show');
+setTimeout(() => toast.classList.remove('show'), 3000);
+contactForm.reset();
+});
+
+// ---- Navbar scroll effect ----
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+if (window.scrollY > 50) {
+navbar.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+} else {
+navbar.style.borderBottom = 'none';
+}
+});
+</script>
+</body>
+</html>
